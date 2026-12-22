@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="uz">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Мегацентр Брендовый</title>
+<title>Megacenter Brend</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
   * { box-sizing: border-box; font-family: -apple-system, Arial, sans-serif; }
@@ -30,23 +30,23 @@
 </style>
 </head>
 <body>
-<header id="title">Мегацентр Брендовый</header>
+<header id="title">Megacenter Brend</header>
 
 <div id="shop">
-  <input id="search" placeholder="Поиск...">
+  <input id="search" placeholder="Qidirish...">
   <div id="tabs"></div>
   <div id="grid"></div>
 </div>
 
 <div id="cartView">
-  <h3>Корзина</h3>
+  <h3>Savat</h3>
   <div id="cartList"></div>
   <h3 id="total"></h3>
-  <input class="f" id="name" placeholder="Ваше имя">
-  <input class="f" id="phone" placeholder="Телефон">
-  <input class="f" id="addr" placeholder="Адрес доставки">
-  <button id="send" style="width:100%;padding:14px;border:0;border-radius:12px;background:#1c2340;color:#fff;font-size:16px;margin-top:8px">Оформить заказ</button>
-  <button id="back" style="width:100%;padding:12px;border:0;background:none;margin-top:6px">Назад в каталог</button>
+  <input class="f" id="name" placeholder="Ismingiz">
+  <input class="f" id="phone" placeholder="Telefon raqamingiz">
+  <input class="f" id="addr" placeholder="Yetkazib berish manzili">
+  <button id="send" style="width:100%;padding:14px;border:0;border-radius:12px;background:#1c2340;color:#fff;font-size:16px;margin-top:8px">Buyurtma berish</button>
+  <button id="back" style="width:100%;padding:12px;border:0;background:none;margin-top:6px">Katalogga qaytish</button>
 </div>
 
 <div id="cartBar"><button id="openCart"></button></div>
@@ -55,19 +55,20 @@
 const tg = window.Telegram.WebApp;
 tg.ready(); tg.expand();
 
-// ТОВАРЫ: меняйте названия, цены, категории и ссылки на фото
+// TOVARLAR: nomlarni, narxlarni, toifalarni va rasm havolalarini o'zgartiring
 const products = [
-  { id: 1, name: "Костюм с капюшоном", price: 850000, cat: "Костюмы", img: "" },
-  { id: 2, name: "Куртка зимняя", price: 1200000, cat: "Куртки", img: "" },
-  { id: 3, name: "Ветровка лёгкая", price: 450000, cat: "Ветровки", img: "" },
-  { id: 4, name: "Кроссовки белые", price: 600000, cat: "Обувь", img: "" },
-  { id: 5, name: "Ботинки кожаные", price: 750000, cat: "Обувь", img: "" }
+  { id: 1, name: "Amerikanka", price: 225000, cat: "Kostyumlar", img: "" },
+  { id: 2, name: "Qishki kurtka", price: 625000, cat: "Kurtkalar", img: "" },
+  { id: 3, name: "Yengil kurtka", price: 625000, cat: "Shamolpanalar", img: "" },
+  { id: 4, name: "krossovka", price: 530000, cat: "Poyabzal", img: "" },
+  { id: 5, name: "Barsofka", price: 405000, cat: "Poyabzal", img: "" }
 ];
 
-const cats = ["Все", ...new Set(products.map(p => p.cat))];
-let cat = "Все", q = "", cart = {};
+const ALL = "Hammasi";
+const cats = [ALL, ...new Set(products.map(p => p.cat))];
+let cat = ALL, q = "", cart = {};
 
-const fmt = n => n.toLocaleString("ru-RU") + " сум";
+const fmt = n => n.toLocaleString("ru-RU") + " so'm";
 
 function renderTabs() {
   const t = document.getElementById("tabs");
@@ -85,11 +86,11 @@ function renderGrid() {
   const g = document.getElementById("grid");
   g.innerHTML = "";
   products
-    .filter(p => (cat === "Все" || p.cat === cat) && p.name.toLowerCase().includes(q))
+    .filter(p => (cat === ALL || p.cat === cat) && p.name.toLowerCase().includes(q))
     .forEach(p => {
       const d = document.createElement("div");
       d.className = "card";
-      d.innerHTML = `<img src="${p.img}" alt=""><div class="info"><div class="name">${p.name}</div><div class="price">${fmt(p.price)}</div><button>В корзину</button></div>`;
+      d.innerHTML = `<img src="${p.img}" alt=""><div class="info"><div class="name">${p.name}</div><div class="price">${fmt(p.price)}</div><button>Savatga</button></div>`;
       d.querySelector("button").onclick = () => { cart[p.id] = (cart[p.id] || 0) + 1; updateBar(); };
       g.appendChild(d);
     });
@@ -101,7 +102,7 @@ function sum() { return products.reduce((s, p) => s + (cart[p.id] || 0) * p.pric
 function updateBar() {
   const bar = document.getElementById("cartBar");
   bar.style.display = count() ? "block" : "none";
-  document.getElementById("openCart").textContent = "Корзина: " + count() + " шт., " + fmt(sum());
+  document.getElementById("openCart").textContent = "Savat: " + count() + " dona, " + fmt(sum());
 }
 
 function renderCart() {
@@ -116,7 +117,7 @@ function renderCart() {
     plus.onclick = () => { cart[p.id]++; renderCart(); updateBar(); };
     l.appendChild(r);
   });
-  document.getElementById("total").textContent = "Итого: " + fmt(sum());
+  document.getElementById("total").textContent = "Jami: " + fmt(sum());
 }
 
 function showShop() {
@@ -143,7 +144,7 @@ document.getElementById("send").onclick = () => {
     items: products.filter(p => cart[p.id]).map(p => ({ name: p.name, qty: cart[p.id], price: p.price })),
     total: sum()
   };
-  if (!order.name || !order.phone || !order.addr) { tg.showAlert("Заполните имя, телефон и адрес"); return; }
+  if (!order.name || !order.phone || !order.addr) { tg.showAlert("Ism, telefon va manzilni to'ldiring"); return; }
   tg.sendData(JSON.stringify(order));
 };
 
